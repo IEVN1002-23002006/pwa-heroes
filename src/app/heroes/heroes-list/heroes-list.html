@@ -1,0 +1,124 @@
+
+<div class="dragon-app">
+
+  <header class="hero-header">
+    <span class="eyebrow">DRAGON BALL UNIVERSE</span>
+
+    <h1>DRAGON <span>BALL</span></h1>
+
+    <h2>Explora el universo</h2>
+
+    <p>
+      Descubre a los personajes, sus historias
+      y sus niveles de poder.
+    </p>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Buscador -->
+    <div class="toolbar">
+
+      <div class="search-container">
+        <input
+          [(ngModel)]="listFilter"
+          type="text"
+          class="search-input"
+          placeholder="Busca a tu personaje favorito...">
+      </div>
+
+      <button
+        (click)="showImage()"
+        class="image-button">
+
+        {{ muestraImage ? 'Ocultar imágenes' : 'Mostrar imágenes' }}
+
+      </button>
+
+    </div>
+
+    <!-- Encabezado de personajes -->
+    <div class="section-heading">
+
+      <h2>Personajes</h2>
+
+      <span>
+        {{ (heroes | heroesFilter:listFilter).length }}
+        personajes
+      </span>
+
+    </div>
+
+    <!-- Tarjetas -->
+    <div class="characters-grid">
+
+      <article
+        class="character-card"
+        *ngFor="let heroe of heroes | heroesFilter:listFilter">
+
+        <!-- Imagen -->
+        <div class="character-image" *ngIf="muestraImage">
+
+          <img
+            [src]="heroe.imagen"
+            [alt]="heroe.nombre"
+            loading="lazy">
+
+        </div>
+
+        <!-- Información -->
+        <div class="character-info">
+
+          <span class="race-badge">
+            {{ heroe.race }}
+          </span>
+
+          <h2>{{ heroe.nombre }}</h2>
+
+          <p class="description">
+            {{ heroe.descripcion }}
+          </p>
+
+          <div class="power-section">
+
+            <span class="power-label">
+              NIVEL DE KI
+            </span>
+
+            <strong class="power-value">
+              ⚡ {{ heroe.ki }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- Sin resultados -->
+    <div
+      class="empty-state"
+      *ngIf="heroes.length > 0 &&
+      (heroes | heroesFilter:listFilter).length === 0">
+
+      <h3>No encontramos personajes</h3>
+
+      <p>Intenta buscar con otro nombre.</p>
+
+      <button
+        class="image-button"
+        (click)="listFilter = ''">
+        Limpiar búsqueda
+      </button>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Dragon Ball Universe · Powered by Dragon Ball API
+  </footer>
+
+</div>

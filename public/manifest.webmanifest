@@ -1,0 +1,27 @@
+
+{
+  "id": "/",
+  "name": "Dragon Ball Universe",
+  "short_name": "Dragon Ball",
+  "description": "Explora el universo de Dragon Ball",
+  "theme_color": "#10141e",
+  "background_color": "#10141e",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
